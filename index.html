@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Event Dashboard</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #4fb3b3, #2f8f8f);
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .dashboard {
+      background: #e9f6f6;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .top {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .card h3 {
+      margin-top: 0;
+      color: #2f8f8f;
+    }
+    label { font-size: 14px; }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #2f8f8f;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { background: #256f6f; }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .events {
+      min-height: 150px;
+      font-size: 14px;
+    }
+    .event {
+      background: #f2fbfb;
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .event span { font-size: 13px; }
+    .delete {
+      color: red;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .bottom { margin-top: 20px; }
+    .key { color: #555; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>🎯 Smart Event Dashboard</h1>
+
+  <div class="dashboard">
+    <div class="top">
+      <!-- Add Event -->
+      <div class="card">
+        <h3>Add New Event</h3>
+        <label>Event Title</label>
+        <input type="text" id="title" />
+
+        <label>Event Date</label>
+        <input type="date" id="date" />
+
+        <label>Category</label>
+        <select id="category">
+          <option>Conference</option>
+          <option>Meeting</option>
+          <option>Birthday</option>
+          <option>Other</option>
+        </select>
+
+        <label>Description</label>
+        <textarea id="desc"></textarea>
+
+        <button onclick="addEvent()">Add Event</button>
+      </div>
+
+      <!-- My Events -->
+      <div class="card">
+        <h3>My Events</h3>
+        <div class="actions">
+          <button onclick="clearEvents()">Clear All Events</button>
+          <button onclick="addSample()">Add Sample Event</button>
+        </div>
+        <div class="events" id="events">
+          No events yet. Add your first event!
+        </div>
+      </div>
+    </div>
+
+    <!-- DOM Demo -->
+    <div class="card bottom">
+      <h3>DOM Manipulation Demo</h3>
+      <p class="key" id="keyText">Type something...</p>
+    </div>
+  </div>
+
+  <script>
+    const eventsDiv = document.getElementById('events');
+
+    function addEvent() {
+      const title = document.getElementById('title').value;
+      const date = document.getElementById('date').value;
+      const cat = document.getElementById('category').value;
+
+      if (!title || !date) {
+        alert('Please fill title and date');
+        return;
+      }
+
+      if (eventsDiv.innerText.includes('No events')) eventsDiv.innerHTML = '';
+
+      const div = document.createElement('div');
+      div.className = 'event';
+      div.innerHTML = `<span><b>${title}</b> (${cat}) - ${date}</span><span class="delete" onclick="this.parentElement.remove()">✖</span>`;
+      eventsDiv.appendChild(div);
+    }
+
+    function clearEvents() {
+      eventsDiv.innerHTML = 'No events yet. Add your first event!';
+    }
+
+    function addSample() {
+      document.getElementById('title').value = 'Project Review';
+      document.getElementById('date').value = '2026-02-15';
+      document.getElementById('category').value = 'Meeting';
+      addEvent();
+    }
+
+    document.addEventListener('keydown', e => {
+      document.getElementById('keyText').innerText = 'Key Pressed: ' + e.key;
+    });
+  </script>
+</body>
+</html>
